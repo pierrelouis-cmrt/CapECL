@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p _site
-cp -R anki assets cartes templates terms index.html robots.txt site.webmanifest *.png *.ico *.svg _site/
-printf 'Page introuvable' > _site/404.html
+cp -R anki assets cartes templates terms 404.html index.html robots.txt site.webmanifest *.png *.ico *.svg _site/
 node --input-type=module <<'JS'
 import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
