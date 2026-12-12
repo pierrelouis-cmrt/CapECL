@@ -18,3 +18,4 @@ for (const file of ['styles.css', 'script.js']) {
   }
 }
 JS
+printf '%s\n' 'https://www.capecl.fr/* https://capecl.fr/:splat 301' > _site/_redirects
