@@ -1,11 +1,21 @@
 # CapECL
 
-## Automated build
-
-Every push to `main` runs `.github/workflows/build.yml`. The workflow copies the
-static site, adds the first eight characters of each file's SHA-256 digest to
-`styles.css` and `script.js`, updates the local HTML references, and publishes
-the generated site to the `build` branch.
-
-The `build` branch is generated output and should not be edited manually.
 Site fait par et pour les étudiants de CapECL regroupant outils et ressources utiles.
+
+## Développement local
+
+À la racine du dépôt, lancer `python3 -m http.server 8123`, puis ouvrir
+[le site local](http://127.0.0.1:8123/).
+
+## Build et déploiement
+
+Avec Bash et Node.js 24, exécuter `bash build-worker.sh` dans une copie propre
+du dépôt. Le script copie les pages, les ressources et les téléchargements dans
+`_site/`. Il ajoute les huit premiers caractères du SHA-256 aux noms de
+`styles.css` et `script.js`, puis actualise les références HTML.
+
+À chaque push sur `main`, [GitHub Actions](.github/workflows/deploy.yml) lance
+le build et vérifie l’accueil, la page 404, les fichiers versionnés et le contenu
+à publier. Le workflow publie un instantané de `_site/` et `wrangler.jsonc`
+sur la branche générée `dist`. Cloudflare Workers Builds surveille cette branche
+et exécute `npx wrangler deploy`. Workers Static Assets sert le site.
