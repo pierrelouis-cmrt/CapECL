@@ -573,39 +573,58 @@ a {
   height: 100%;
 }
 
-.expandable-card:not([open]) .expandable-card__icon--minus,
-.expandable-card[open] .expandable-card__icon--plus {
+.expandable-card:is(:not([open]), .expandable-card--collapsed)
+  .expandable-card__icon--minus {
+  transform: rotate(-90deg);
+  opacity: 0;
+}
+
+.expandable-card[open]:not(.expandable-card--collapsed)
+  .expandable-card__icon--plus {
   transform: rotate(90deg);
   opacity: 0;
 }
 
-/* Animate only a user-initiated change. The open panel starts at its
-   intrinsic height, including when links rewrap at a different width. */
-@supports (interpolate-size: allow-keywords) {
-  .expandable-card::details-content {
-    interpolate-size: allow-keywords;
-    overflow: clip;
-    height: 0;
-    opacity: 0;
-    transition:
-      height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.3s ease,
-      content-visibility 0.3s allow-discrete;
-  }
-
-  .expandable-card[open]::details-content {
-    height: auto;
-    opacity: 1;
-  }
-}
-
+/* The grid row animates between zero and the natural height in every
+   browser, so the panel never needs a measured pixel height. */
 .expandable-card__content {
-  padding-top: 8px;
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .expandable-card__content-inner {
-  padding: 12px 0 2px;
-  border-top: 1px solid var(--color-grey-border);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.expandable-card__content-inner::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin: 8px 0 12px;
+  background-color: var(--color-grey-border);
+  transition:
+    margin 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.expandable-card:is(:not([open]), .expandable-card--collapsed)
+  .expandable-card__content {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+/* Keep the divider in place while closing, then reset it once hidden. */
+.expandable-card:is(:not([open]), .expandable-card--collapsed)
+  .expandable-card__content-inner::before {
+  margin: 0;
+  background-color: transparent;
+  transition:
+    margin 0s 0.3s,
+    background-color 0s 0.3s;
 }
 
 .expandable-card__list {
@@ -622,7 +641,7 @@ a {
 }
 
 .expandable-card__list:last-child {
-  margin-bottom: 0;
+  margin-bottom: 2px;
 }
 
 .expandable-card__list a {
@@ -641,9 +660,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .expandable-card::details-content,
-  .expandable-card__icon {
-    transition: none;
+  .expandable-card .expandable-card__content,
+  .expandable-card .expandable-card__content-inner::before,
+  .expandable-card .expandable-card__icon {
+    transition: none !important;
   }
 }
 
