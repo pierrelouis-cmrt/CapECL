@@ -25,13 +25,6 @@
     />
     <meta name="apple-mobile-web-app-title" content="CapECL" />
     <link rel="manifest" href="/site.webmanifest?v=20260826" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
-
     <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
     <script
       defer
@@ -50,6 +43,8 @@
               <img
                 class="hero__brand-logo"
                 src="/assets/brand/secondary-cropped.svg"
+                width="160"
+                height="44"
                 alt="capecl"
               />
               <span class="hero__brand-suffix">.fr</span>
@@ -205,22 +200,17 @@
 
         <section class="section section--spacious">
           <div class="expandable-cards">
-            <article class="expandable-card">
-              <div class="expandable-card__header">
-                <div class="expandable-card__details">
-                  <h3 class="expandable-card__title">Liens essentiels</h3>
-                  <div class="expandable-card__meta">
+            <details class="expandable-card" open>
+              <summary class="expandable-card__header">
+                <span class="expandable-card__details">
+                  <span class="expandable-card__title" role="heading" aria-level="3">Liens essentiels</span>
+                  <span class="expandable-card__meta">
                     <span>Accès rapide</span>
                     <span class="expandable-card__divider mobile-hidden"></span>
                     <span class="mobile-hidden">Outils quotidiens</span>
-                  </div>
-                </div>
-                <button
-                  class="expandable-card__toggle"
-                  type="button"
-                  aria-expanded="true"
-                  aria-label="Afficher Plateformes essentielles"
-                >
+                  </span>
+                </span>
+                <span class="expandable-card__toggle" aria-hidden="true">
                   <span
                     aria-hidden="true"
                     class="expandable-card__icon expandable-card__icon--plus"
@@ -244,7 +234,6 @@
                   <span
                     aria-hidden="true"
                     class="expandable-card__icon expandable-card__icon--minus"
-                    hidden
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -261,8 +250,8 @@
                       <path d="M5 12h14" />
                     </svg>
                   </span>
-                </button>
-              </div>
+                </span>
+              </summary>
               <div class="expandable-card__content">
                 <div class="expandable-card__content-inner">
                   <ul class="expandable-card__list">
@@ -333,24 +322,19 @@
                   </ul>
                 </div>
               </div>
-            </article>
+            </details>
 
-            <article class="expandable-card">
-              <div class="expandable-card__header">
-                <div class="expandable-card__details">
-                  <h3 class="expandable-card__title">Manuels utiles</h3>
-                  <div class="expandable-card__meta">
+            <details class="expandable-card">
+              <summary class="expandable-card__header">
+                <span class="expandable-card__details">
+                  <span class="expandable-card__title" role="heading" aria-level="3">Manuels utiles</span>
+                  <span class="expandable-card__meta">
                     <span class="mobile-hidden">Maths & Physique</span>
                     <span class="expandable-card__divider mobile-hidden"></span>
                     <span>Via Scholarvox</span>
-                  </div>
-                </div>
-                <button
-                  class="expandable-card__toggle"
-                  type="button"
-                  aria-expanded="false"
-                  aria-label="Afficher Ressources en ligne"
-                >
+                  </span>
+                </span>
+                <span class="expandable-card__toggle" aria-hidden="true">
                   <span
                     aria-hidden="true"
                     class="expandable-card__icon expandable-card__icon--plus"
@@ -374,7 +358,6 @@
                   <span
                     aria-hidden="true"
                     class="expandable-card__icon expandable-card__icon--minus"
-                    hidden
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -391,8 +374,8 @@
                       <path d="M5 12h14" />
                     </svg>
                   </span>
-                </button>
-              </div>
+                </span>
+              </summary>
               <div class="expandable-card__content">
                 <div class="expandable-card__content-inner">
                   <ul class="expandable-card__list">
@@ -473,13 +456,13 @@
                   </ul>
                 </div>
               </div>
-            </article>
+            </details>
           </div>
         </section>
 
         <footer class="footer">
           <div class="footer__icon">
-            <img src="assets/media/icon.png" alt="Icon" />
+            <img src="assets/media/icon.png" width="24" height="24" alt="Icon" />
           </div>
           <div class="footer__details">
             <div class="footer__text">
